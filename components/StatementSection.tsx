@@ -150,7 +150,7 @@ export default function StatementSection() {
             <span className="text-white">We build what</span>
             <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-tactical-glow to-tactical-amber">
-              others say can't be built.
+              others say can&apos;t be built.
             </span>
           </motion.h2>
 
@@ -173,7 +173,7 @@ export default function StatementSection() {
           >
             <p className="text-lg md:text-xl text-tactical-glow leading-relaxed">
               Complex problems demand precise solutions. We operate at the frontier
-              of what's technically possible, turning theoretical concepts into
+              of what&apos;s technically possible, turning theoretical concepts into
               deployed systems.
             </p>
             <p className="text-md md:text-lg text-tactical-slate font-mono">
