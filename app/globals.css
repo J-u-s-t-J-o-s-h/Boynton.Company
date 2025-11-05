@@ -1,0 +1,298 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base Layer - Global Styles */
+@layer base {
+  * {
+    @apply border-tactical-slate;
+  }
+
+  body {
+    @apply bg-tactical-black text-white;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+
+  /* Scrollbar styling for tactical look */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-tactical-charcoal;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-tactical-slate;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-tactical-olive;
+  }
+}
+
+/* Component Layer - Reusable Patterns */
+@layer components {
+  /* Noise texture overlay for entire site */
+  .noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='4.5' numOctaves='6' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  /* Scanline effect for terminal authenticity */
+  .scanline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+      to bottom,
+      rgba(107, 124, 90, 0) 0%,
+      rgba(107, 124, 90, 0.8) 50%,
+      rgba(107, 124, 90, 0) 100%
+    );
+    animation: scanline 8s linear infinite;
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.1;
+  }
+
+  /* Tactical glow effect for interactive elements */
+  .tactical-glow {
+    @apply transition-all duration-300;
+    text-shadow: 0 0 10px rgba(107, 124, 90, 0.3);
+  }
+
+  .tactical-glow:hover {
+    text-shadow: 
+      0 0 20px rgba(107, 124, 90, 0.6),
+      0 0 40px rgba(107, 124, 90, 0.4);
+  }
+
+  /* Terminal-style input fields */
+  .terminal-input {
+    @apply bg-tactical-charcoal border border-tactical-olive/30 
+           text-tactical-amber font-mono px-4 py-3
+           focus:outline-none focus:border-tactical-olive
+           focus:shadow-[0_0_10px_rgba(107,124,90,0.3)]
+           transition-all duration-200;
+  }
+
+  /* Command-style buttons */
+  .command-button {
+    @apply bg-tactical-graphite border border-tactical-olive/50
+           text-tactical-glow font-mono uppercase tracking-wider
+           px-6 py-3 transition-all duration-200
+           hover:bg-tactical-olive/20 hover:border-tactical-olive
+           hover:shadow-[0_0_15px_rgba(107,124,90,0.4)]
+           active:scale-95;
+  }
+
+  /* Grid background pattern */
+  .grid-background {
+    background-image: 
+      linear-gradient(rgba(107, 124, 90, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(107, 124, 90, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  /* Section container standard */
+  .section-container {
+    @apply min-h-screen w-full flex items-center justify-center
+           px-4 md:px-8 lg:px-16 py-20 relative;
+  }
+
+  /* Accent line dividers */
+  .accent-line {
+    @apply h-px bg-gradient-to-r from-transparent 
+           via-tactical-olive to-transparent;
+  }
+}
+
+/* Utility Layer - Custom Utilities */
+@layer utilities {
+  /* Text gradient effects */
+  .text-gradient-olive {
+    @apply bg-gradient-to-r from-tactical-glow to-tactical-amber 
+           bg-clip-text text-transparent;
+  }
+
+  /* Perspective container for 3D effects */
+  .perspective-container {
+    perspective: 1000px;
+    transform-style: preserve-3d;
+  }
+
+  /* Smooth scroll behavior */
+  .smooth-scroll {
+    scroll-behavior: smooth;
+  }
+
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Animation keyframes */
+@keyframes scanline {
+  0% {
+    top: -10%;
+  }
+  100% {
+    top: 110%;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.4;
+    filter: blur(20px);
+  }
+  50% {
+    opacity: 0.8;
+    filter: blur(40px);
+  }
+}
+
+@keyframes rotate-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 3D Logo Animation Styles */
+@layer components {
+  .logo-3d-container {
+    transform-style: preserve-3d;
+    transition: transform 0.1s ease-out;
+  }
+
+  .logo-perspective {
+    perspective: 1500px;
+    perspective-origin: center center;
+  }
+
+  /* Radial gradient utility */
+  .bg-gradient-radial {
+    background: radial-gradient(circle, var(--tw-gradient-stops));
+  }
+
+  /* Tactical glow animation */
+  @keyframes tactical-pulse {
+    0%, 100% {
+      box-shadow: 
+        0 0 20px rgba(107, 124, 90, 0.3),
+        0 0 40px rgba(107, 124, 90, 0.2),
+        inset 0 0 20px rgba(107, 124, 90, 0.1);
+    }
+    50% {
+      box-shadow: 
+        0 0 40px rgba(107, 124, 90, 0.6),
+        0 0 80px rgba(107, 124, 90, 0.4),
+        0 0 120px rgba(197, 157, 95, 0.2),
+        inset 0 0 40px rgba(107, 124, 90, 0.2);
+    }
+  }
+
+  .animate-tactical-pulse {
+    animation: tactical-pulse 3s ease-in-out infinite;
+  }
+
+  /* Holographic effect */
+  @keyframes holographic {
+    0% {
+      filter: hue-rotate(0deg) saturate(100%);
+    }
+    50% {
+      filter: hue-rotate(20deg) saturate(150%);
+    }
+    100% {
+      filter: hue-rotate(0deg) saturate(100%);
+    }
+  }
+
+  .animate-holographic {
+    animation: holographic 5s ease-in-out infinite;
+  }
+
+  /* Energy field effect */
+  @keyframes energy-field {
+    0%, 100% {
+      transform: scale(1) rotate(0deg);
+      opacity: 0.3;
+    }
+    25% {
+      transform: scale(1.1) rotate(90deg);
+      opacity: 0.5;
+    }
+    50% {
+      transform: scale(1.2) rotate(180deg);
+      opacity: 0.7;
+    }
+    75% {
+      transform: scale(1.1) rotate(270deg);
+      opacity: 0.5;
+    }
+  }
+
+  .animate-energy-field {
+    animation: energy-field 8s ease-in-out infinite;
+  }
+}
+
+/* Utility classes for logo effects */
+@layer utilities {
+  .filter-glow-tactical {
+    filter: drop-shadow(0 0 10px rgba(107, 124, 90, 0.5))
+            drop-shadow(0 0 20px rgba(107, 124, 90, 0.3))
+            drop-shadow(0 0 30px rgba(107, 124, 90, 0.2));
+  }
+
+  .filter-glow-tactical-intense {
+    filter: drop-shadow(0 0 20px rgba(107, 124, 90, 0.8))
+            drop-shadow(0 0 40px rgba(107, 124, 90, 0.6))
+            drop-shadow(0 0 60px rgba(197, 157, 95, 0.4))
+            drop-shadow(0 0 80px rgba(197, 157, 95, 0.2));
+  }
+
+  .text-shadow-glow {
+    text-shadow: 
+      0 0 10px rgba(107, 124, 90, 0.8),
+      0 0 20px rgba(107, 124, 90, 0.6),
+      0 0 30px rgba(107, 124, 90, 0.4),
+      0 0 40px rgba(197, 157, 95, 0.3);
+  }
+}
+
+
+
+
+

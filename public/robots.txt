@@ -1,0 +1,17 @@
+# Boynton Holdings - robots.txt
+# Control search engine crawling
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://boynton.company/sitemap.xml
+
+# Disallow sensitive paths (if any)
+# Disallow: /api/
+# Disallow: /admin/
+
+
+
+
+
